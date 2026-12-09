@@ -1,0 +1,112 @@
+<mat-list role="list" class="admin-nav-list">
+  <div class="nav-group-label">GENEL YÖNETİM</div>
+
+  <a mat-list-item role="listitem" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+      </span>
+      <span class="menu-label">Kontrol Paneli</span>
+    </span>
+  </a>
+
+  <a mat-list-item role="listitem" routerLink="customers" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </span>
+      <span class="menu-label">Müşteriler</span>
+    </span>
+  </a>
+
+  <a mat-list-item role="listitem" routerLink="products" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+      </span>
+      <span class="menu-label">Ürünler</span>
+    </span>
+  </a>
+
+  <a mat-list-item role="listitem" routerLink="orders" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </span>
+      <span class="menu-label">Siparişler</span>
+    </span>
+  </a>
+
+  <div class="divider"></div>
+  <div class="nav-group-label">YETKİ &amp; KULLANICILAR</div>
+
+  <a mat-list-item role="listitem" routerLink="authorize-menu" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+      </span>
+      <span class="menu-label">Yetki Menüsü</span>
+    </span>
+  </a>
+
+  <a mat-list-item role="listitem" routerLink="roles" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="5"></circle>
+          <path d="M20 21a8 8 0 1 0-16 0"></path>
+          <path d="M16 11l2 2 4-4"></path>
+        </svg>
+      </span>
+      <span class="menu-label">Roller</span>
+    </span>
+  </a>
+
+  <a mat-list-item role="listitem" routerLink="user" routerLinkActive="active">
+    <span class="menu-item-content">
+      <span class="icon-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </span>
+      <span class="menu-label">Kullanıcılar</span>
+    </span>
+  </a>
+
+  <div class="divider"></div>
+
+  <a mat-list-item role="listitem" routerLink="" class="go-site-link">
+    <span class="menu-item-content">
+      <span class="icon-box site-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </span>
+      <span class="menu-label">Siteye Git</span>
+    </span>
+  </a>
+</mat-list>

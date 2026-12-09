@@ -1,0 +1,27 @@
+<mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="auth-tree">
+  <!-- Alt Düğüm (Leaf Node - Eylemler/Endpoints) -->
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="auth-tree-node">
+    <div class="node-wrapper">
+      <div class="node-title">
+        <mat-icon class="leaf-icon">label_important</mat-icon>
+        <span>{{node.name}}</span>
+      </div>
+      <button mat-stroked-button color="primary" class="role-btn" (click)="assignRole(node.code, node.name, node.menuName)">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Rol Ata
+      </button>
+    </div>
+  </mat-tree-node>
+
+  <!-- Ebeveyn Düğüm (Parent Node - Menüler/Controllerlar) -->
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="auth-tree-node parent-node">
+    <button mat-icon-button matTreeNodeToggle
+            [attr.aria-label]="'Toggle ' + node.name"
+            class="tree-toggle-btn">
+      <mat-icon class="toggle-icon">
+        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    <span class="parent-title">{{node.name}}</span>
+  </mat-tree-node>
+</mat-tree>

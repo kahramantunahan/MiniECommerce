@@ -1,0 +1,53 @@
+<div class="row custom-register-wrapper" (mousemove)="onMouseMove($event)">
+  <div class="cursor-glow" [style.left.px]="mouseX" [style.top.px]="mouseY"></div>
+
+  <div class="col-md-3"></div>
+  <div class="col-md-6 form-container">
+    <form (submit)="$event.preventDefault()">
+
+      <!-- Baslik -->
+      <div class="form-header">
+        <h2>Giriş Yap</h2>
+        <p>Hesabınıza erişmek için bilgilerinizi giriniz</p>
+      </div>
+
+      <!-- Kullanici Adi / Email -->
+      <div class="form-group">
+        <label for="username">Kullanıcı Adı veya E-Posta</label>
+        <input #txtUsernameOrEmail
+               type="text"
+               class="form-control"
+               id="username"
+               placeholder="Kullanıcı Adı & Email">
+        <small class="form-text text-muted invalid-feedback" style="display: none;">***</small>
+      </div>
+
+      <!-- Sifre -->
+      <div class="form-group">
+        <label for="password">Şifre</label>
+        <input #txtPassword
+               type="password"
+               class="form-control"
+               id="password"
+               placeholder="Şifre">
+      </div>
+
+      <div class="social-login-wrapper">
+        <asl-google-signin-button></asl-google-signin-button>
+      </div>      
+
+      <div class="button-wrapper">
+        <button type="submit"
+                class="btn btn-primary"
+                (click)="login(txtUsernameOrEmail.value, txtPassword.value)">
+          <span>Giriş Yap</span>
+        </button>
+
+        <a routerLink="/password-reset" class="btn btn-secondary btn-forgot">Şifremi Unuttum</a>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="col-md-3"></div>
+</div>

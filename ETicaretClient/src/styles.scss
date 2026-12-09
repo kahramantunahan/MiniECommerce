@@ -1,0 +1,37 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+// src/styles.scss
+
+// styles.scss
+
+/* Genel overlay z-index kuralı kalsın */
+.cdk-overlay-container {
+  z-index: 99999 !important;
+}
+
+.cdk-overlay-backdrop {
+  z-index: 99998 !important;
+  backdrop-filter: blur(4px);
+  background: rgba(15, 23, 42, 0.6) !important;
+}
+
+.cdk-global-overlay-wrapper {
+  z-index: 99999 !important;
+}
+
+/* SADECE silme diyaloğu için yüzey sıfırlaması */
+.custom-delete-dialog {
+  .mat-mdc-dialog-container {
+    --mdc-dialog-container-color: transparent !important;
+
+    .mat-mdc-dialog-surface {
+      padding: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      border-radius: 16px !important;
+    }
+  }
+}

@@ -1,0 +1,114 @@
+<!-- Kurumsal ve akici mouse takip alani -->
+<div class="row custom-register-wrapper" (mousemove)="onMouseMove($event)">
+  <!-- Yumusatilmis kurumsal spot isigi izi -->
+  <div class="cursor-glow" [style.left.px]="mouseX" [style.top.px]="mouseY"></div>
+
+  <div class="col-md-3"></div>
+  <div class="col-md-6 form-container">
+    <form [formGroup]="frm" (ngSubmit)="onSubmit(frm.value)">
+
+      <!-- Baslik -->
+      <div class="form-header">
+        <h2>Hesap Olustur</h2>
+        <p>Hesap olusturmak icin bilgilerinizi giriniz</p>
+      </div>
+
+      <div class="form-group">
+        <label for="nameSurname">Ad Soyad</label>
+
+        <input type="text"
+               formControlName="nameSurname"
+               class="form-control"
+               id="nameSurname"
+               placeholder="Ad Soyad"
+               [ngClass]="{'is-invalid': submitted && component['nameSurname'].errors}">
+
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && component['nameSurname'].errors?.['required']">
+          Lutfen ad soyadi bos gecmeyiniz.
+        </small>
+
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && (component['nameSurname'].errors?.['maxlength'] || component['nameSurname'].errors?.['minlength'])">
+          Lutfen ad soyadi 2 ile 50 karakter arasinda yaziniz.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Kullanici Adi</label>
+
+        <input type="text"
+               formControlName="username"
+               class="form-control"
+               id="username"
+               placeholder="Kullanici Adi"
+               [ngClass]="{'is-invalid': submitted && component['username'].errors}">
+
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && component['username'].errors?.['required']">
+          Lutfen kullanici adini bos gecmeyiniz.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-Posta Adresi</label>
+
+        <input type="email"
+               formControlName="email"
+               class="form-control"
+               id="email"
+               placeholder="ornek@sirket.com"
+               [ngClass]="{'is-invalid': submitted && component['email'].errors}">
+
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && component['email'].errors?.['required']">
+          Lutfen emaili bos gecmeyiniz.
+        </small>
+
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && component['email'].errors?.['email']">
+          Lutfen emaili dogru bicimde giriniz.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Sifre</label>
+
+        <input type="password"
+               formControlName="password"
+               class="form-control"
+               id="password"
+               placeholder="••••••••"
+               [ngClass]="{'is-invalid': submitted && component['password'].errors}">
+      </div>
+
+      <div class="form-group">
+        <label for="passwordConfirm">Sifre Tekrar</label>
+
+        <input type="password"
+               formControlName="passwordConfirm"
+               class="form-control"
+               id="passwordConfirm"
+               placeholder="••••••••"
+               [ngClass]="{'is-invalid': submitted && component['passwordConfirm'].errors}">
+
+        <small *ngIf="submitted && frm.hasError('notSame')">
+          Lutfen sifreyi dogrulayiniz.
+        </small>
+        <small class="form-text text-muted invalid-feedback"
+               *ngIf="submitted && frm.hasError('notSame')">
+          Sifreler ayni degil.
+        </small>
+      </div>
+
+      <div class="button-wrapper">
+        <button type="submit" class="btn btn-primary">
+          <span>Kayit Ol</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="col-md-3"></div>
+</div>

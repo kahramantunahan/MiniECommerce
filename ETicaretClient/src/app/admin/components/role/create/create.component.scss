@@ -1,0 +1,170 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  color: #1e293b;
+}
+
+.premium-form-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: none;
+}
+
+.premium-form-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+mat-form-field {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 16px;
+  box-sizing: border-box;
+}
+
+mat-form-field:last-of-type {
+  margin-bottom: 20px;
+}
+
+:host ::ng-deep .mat-mdc-text-field-wrapper {
+  width: 100% !important;
+  min-width: 0 !important;
+  background-color: #f8fafc !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:host ::ng-deep .mat-mdc-form-field-flex,
+:host ::ng-deep .mat-mdc-form-field-infix {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .mdc-notched-outline__leading,
+:host ::ng-deep .mdc-notched-outline__notch,
+:host ::ng-deep .mdc-notched-outline__trailing {
+  border-color: #e2e8f0 !important;
+  border-width: 1px !important;
+  transition: border-color 0.2s ease;
+}
+
+:host ::ng-deep .mat-mdc-floating-label {
+  color: #475569 !important;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+:host ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 500;
+  caret-color: #2563eb;
+}
+
+:host ::ng-deep .mat-mdc-input-element {
+  color: #0f172a !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:host ::ng-deep .mat-mdc-input-element::placeholder {
+  color: #94a3b8 !important;
+}
+
+:host ::ng-deep .mat-mdc-text-field-wrapper:hover {
+  background-color: #f1f5f9 !important;
+}
+
+:host ::ng-deep .mat-mdc-text-field-wrapper:hover .mdc-notched-outline__leading,
+:host ::ng-deep .mat-mdc-text-field-wrapper:hover .mdc-notched-outline__notch,
+:host ::ng-deep .mat-mdc-text-field-wrapper:hover .mdc-notched-outline__trailing {
+  border-color: #cbd5e1 !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+:host ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+:host ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #2563eb !important;
+  border-width: 1px !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10) !important;
+}
+
+button[matButton="elevated"],
+.premium-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button[matButton="elevated"]:hover,
+.premium-btn:hover {
+  background-color: #1d4ed8;
+}
+
+button[matButton="elevated"]:active,
+.premium-btn:active {
+  transform: scale(0.98);
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  mat-form-field {
+    margin-bottom: 14px;
+  }
+
+  mat-form-field:last-of-type {
+    margin-bottom: 18px;
+  }
+
+  button[matButton="elevated"] {
+    min-height: 42px;
+  }
+}

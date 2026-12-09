@@ -1,0 +1,75 @@
+.dialog-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-sizing: border-box;
+  max-height: 90vh; // Küçük ekranlarda dialogun taşmasını önler
+  overflow-y: auto;
+}
+
+.dialog-header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+
+  h2 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+  }
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stock-field {
+  width: 220px; // Tüm satırı kaplamasını engeller
+}
+
+.scanner-container {
+  width: 100%;
+  max-height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background-color: #0f172a; // Kamera açılana kadar temiz koyu zemin
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  ::ng-deep ngx-scanner-qrcode {
+    width: 100%;
+    display: block;
+
+    video,
+    canvas {
+      width: 100% !important;
+      max-height: 320px !important;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+.dialog-footer {
+  margin-top: 16px;
+  padding: 12px 0 0 0 !important;
+  border-top: 1px solid #e2e8f0;
+
+  .btn-cancel {
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+}

@@ -1,0 +1,43 @@
+<div class="premium-page-layout">
+
+  <div class="table-section">
+    <div class="mat-shadow-2 premium-table-card">
+
+      <div class="table-scroll-container">
+        <table mat-table [dataSource]="dataSource" class="premium-table">
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element" class="fw-500"> {{element.name}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="update">
+            <th mat-header-cell *matHeaderCellDef width="40px"> </th>
+            <td mat-cell *matCellDef="let element">
+              <button class="icon-btn action-update" title="Güncelle">
+                <img src="/images/update.png" class="update-icon" />
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="delete">
+            <th mat-header-cell *matHeaderCellDef width="40px"> </th>
+            <td mat-cell *matCellDef="let element" appDelete [id]="element.id" controller="roles" (callBack)="getRoles()"></td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="premium-row"></tr>
+        </table>
+      </div>
+      <mat-paginator class="premium-paginator"
+                     (page)="pageChanged()"
+                     [pageSizeOptions]="[5, 10, 15]"
+                     showFirstLastButtons
+                     aria-label="Select page of periodic elements">
+      </mat-paginator>
+    </div>
+  </div>
+
+  <div class="form-section"></div>
+
+</div>

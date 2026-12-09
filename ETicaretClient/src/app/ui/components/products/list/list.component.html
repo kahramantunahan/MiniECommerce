@@ -1,0 +1,57 @@
+<!-- Ürün Grid Alanı -->
+<div class="product-grid">
+  <!-- Ürün Kartı -->
+  <div class="product-card" *ngFor="let product of products;">
+    <div class="card-image-wrapper">
+      <img class="card-img-top" *ngIf="!product.productImageFiles.length" src="images/default-product-image.png" alt="Ürün Görseli">
+      <img class="card-img-top" *ngIf="product.productImageFiles.length" src="{{baseUrl.url}}/{{product.imagePath}}" alt="Ürün Görseli">
+    </div>
+    <div class="card-body">
+      <div class="product-category">{{product.name}}</div>
+      <h5 class="product-title">Örnek Ürün Başlığı 2</h5>
+      <p class="product-description">
+        Kısa ürün özeti ve öne çıkan teknik özellikleri.
+      </p>
+      <div class="product-footer">
+        <div class="price-container">
+          <span class="current-price">Fiyat: {{product.price}}₺ <br /> Stok: {{product.stock}}</span>
+        </div>
+        <button class="btn-add-to-cart"(click)="addToBasket(product)"><i class="bi bi-cart-plus"></i> Sepete Ekle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div class="pagination-container my-4" *ngIf="totalPageCount > 1">
+  <nav aria-label="Ürün Sayfaları">
+    <ul class="pagination justify-content-center">
+
+      <!-- Önceki Sayfa Butonu -->
+      <li class="page-item" [ngClass]="{'disabled': currentPageNo <= 1}">
+        <a class="page-link"
+           [routerLink]="['/products', currentPageNo - 1]"
+           [attr.aria-disabled]="currentPageNo <= 1">
+          <i class="bi bi-chevron-left"></i> &laquo;
+        </a>
+      </li>
+
+      <!-- Dinamik Sayfa Numaraları -->
+      <li class="page-item"
+          *ngFor="let page of pageList"
+          [ngClass]="{'active': page === currentPageNo}">
+        <a class="page-link" [routerLink]="['/products', page]">{{ page }}</a>
+      </li>
+
+      <!-- Sonraki Sayfa Butonu -->
+      <li class="page-item" [ngClass]="{'disabled': currentPageNo >= totalPageCount}">
+        <a class="page-link"
+           [routerLink]="['/products', currentPageNo + 1]"
+           [attr.aria-disabled]="currentPageNo >= totalPageCount">
+          &raquo; <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+</div>

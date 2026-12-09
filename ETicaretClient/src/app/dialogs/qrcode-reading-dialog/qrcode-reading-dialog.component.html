@@ -1,0 +1,21 @@
+<div class="dialog-wrapper">
+  <div class="dialog-header">
+    <h2>QR Kod ile Stok Güncelle</h2>
+    <p>Okutulan ürünün yeni stok miktarını aşağıdan düzenleyebilirsiniz.</p>
+  </div>
+
+  <div class="dialog-body">
+    <mat-form-field appearance="outline" class="stock-field">
+      <mat-label>Stock</mat-label>
+      <input matInput type="number" min="0" value="0" #txtStock>
+    </mat-form-field>
+
+    <div class="scanner-container">
+      <ngx-scanner-qrcode #scanner="scanner" (event)="onEvent($event)"></ngx-scanner-qrcode>
+    </div>
+  </div>
+
+  <mat-dialog-actions align="end" class="dialog-footer">
+    <button mat-stroked-button mat-dialog-close id="btnClose" class="btn-cancel">Kapat</button>
+  </mat-dialog-actions>
+</div>

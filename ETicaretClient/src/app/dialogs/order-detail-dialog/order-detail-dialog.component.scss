@@ -1,0 +1,247 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+[mat-dialog-title] {
+  margin: 0 !important;
+  padding: 1.5rem 1.5rem 1rem 1.5rem !important;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0f172a; // Slate 900
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid #f1f5f9; // Slate 100
+}
+
+mat-dialog-content {
+  padding: 1.25rem 1.5rem !important;
+  margin: 0 !important;
+  color: #475569; // Slate 600
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-height: 65vh;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+  /* Özel Scrollbar */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1; // Slate 300
+    border-radius: 9999px;
+
+    &:hover {
+      background: #94a3b8; // Slate 400
+    }
+  }
+}
+
+/* =========================================================
+   TABLO STİLLERİ
+   ========================================================= */
+.table-container {
+  border: 1px solid #e2e8f0; // Slate 200
+  border-radius: 12px;
+  overflow-x: auto; // Tablonun kucuk ekranlarda tasmasini onler
+  background: #ffffff;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.order-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: none !important;
+
+  th.mat-mdc-header-cell {
+    background: #f8fafc; // Slate 50
+    color: #64748b; // Slate 500
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  td.mat-mdc-cell {
+    padding: 0.875rem 1rem;
+    color: #334155; // Slate 700
+    font-size: 0.875rem;
+    border-bottom: 1px solid #f1f5f9; // Slate 100
+  }
+
+  tr.mat-mdc-row {
+    cursor: pointer;
+    will-change: background-color;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #f8fafc; // Slate 50
+    }
+
+    &:last-child td.mat-mdc-cell {
+      border-bottom: none;
+    }
+    /* Tıklanan Satır Vurgusu */
+    &.order-detail-row-is-clicked {
+      background-color: #f0fdf4 !important; // Emerald 50
+
+      td.mat-mdc-cell {
+        color: #065f46; // Emerald 800
+      }
+    }
+  }
+
+  .product-name {
+    font-weight: 500;
+    color: #0f172a; // Slate 900
+  }
+
+  .quantity-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    background: #f1f5f9; // Slate 100
+    color: #475569; // Slate 600
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .row-total-price {
+    font-weight: 600;
+    color: #059669; // Emerald 600
+  }
+}
+
+/* =========================================================
+   ÖZET & ADRES KARTI
+   ========================================================= */
+.order-summary-card {
+  background: #f8fafc; // Slate 50
+  border: 1px solid #e2e8f0; // Slate 200
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+
+    &.total-row {
+      .summary-label {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #0f172a; // Slate 900
+      }
+
+      .summary-value {
+        font-size: 1.375rem; // 22px
+        font-weight: 700;
+        color: #059669; // Emerald 600
+        letter-spacing: -0.02em;
+      }
+    }
+
+    &.info-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+
+      .info-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #64748b; // Slate 500
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+
+      .info-text {
+        font-size: 0.875rem;
+        color: #334155; // Slate 700
+        line-height: 1.5;
+        word-break: break-word; // Adres taşmasını önler
+      }
+    }
+  }
+
+  .summary-divider {
+    height: 1px;
+    background: #e2e8f0; // Slate 200
+    margin: 0.25rem 0;
+  }
+}
+
+/* =========================================================
+   DIALOG BUTONLARI
+   ========================================================= */
+mat-dialog-actions {
+  margin: 0 !important;
+  padding: 1rem 1.5rem !important;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid #f1f5f9; // Slate 100
+  background: #ffffff;
+
+  button {
+    height: 40px;
+    padding: 0 1.25rem !important;
+    border-radius: 8px !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    will-change: transform, background-color;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    /* İptal Butonu */
+    &[mat-dialog-close]:not([cdkFocusInitial]) {
+      color: #475569; // Slate 600
+      background: #f8fafc; // Slate 50
+      border: 1px solid #e2e8f0; // Slate 200
+
+      &:hover {
+        background: #f1f5f9; // Slate 100
+        color: #0f172a; // Slate 900
+        border-color: #cbd5e1; // Slate 300
+      }
+
+      &:active {
+        background: #e2e8f0;
+      }
+    }
+    /* Siparişi Tamamla Butonu (Emerald) */
+    &[cdkFocusInitial] {
+      background: #059669 !important; // Emerald 600
+      color: #ffffff !important;
+      border: none !important;
+
+      &:hover {
+        background: #047857 !important; // Emerald 700
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+    }
+  }
+}

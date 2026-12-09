@@ -1,0 +1,54 @@
+
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-title-group">
+      <div class="icon-box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
+      <h2 mat-dialog-title>Rol Atama</h2>
+    </div>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+    <p class="info-text">
+      <strong>{{ data?.name || 'Seçili' }}</strong>
+      endpoint'ine atanacak rolleri belirliyorsunuz.
+    </p>
+
+    <div class="list-wrapper">
+      <mat-selection-list #rolesComponent class="custom-selection-list">
+        <mat-list-option *ngFor="let role of listRoles"
+                         [value]="role"
+                         [selected]="role.selected">
+          <span class="option-text">{{ role.name }}</span>
+        </mat-list-option>
+      </mat-selection-list>
+    </div>
+
+    <div class="selection-counter">
+      <span class="counter-label">Seçilen Rol Sayısı:</span>
+      <span class="counter-value">
+        {{ rolesComponent.selectedOptions.selected.length }}
+      </span>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button class="btn-cancel" (click)="close()">
+      İptal
+    </button>
+
+    <button mat-flat-button
+            color="primary"
+            class="btn-confirm"
+            [mat-dialog-close]="data"
+            (click)="assignRoles(rolesComponent)">
+      Rolleri Ata
+    </button>
+  </mat-dialog-actions>
+</div>

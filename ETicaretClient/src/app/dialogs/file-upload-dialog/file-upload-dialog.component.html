@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Dikkat</h2>
+
+<mat-dialog-content>
+  Yükleme işlemini onaylıyor musunuz?
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Hayır</button>
+  <button mat-flat-button [mat-dialog-close]="FileUploadDialogState.Yes">Evet</button>
+</mat-dialog-actions>

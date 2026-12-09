@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Prestijli Koyu Cam (Dark Glassmorphism) Navbar Stilleri
+   ========================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 72px;
+  padding: 0;
+  /* Koyu Kurumsal Arka Plan & Cam Efekti */
+  background: rgba(15, 23, 42, 0.85) !important; /* Slate 900 Yarı Saydam */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15); /* Hafif Mavi Çizgi */
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 0 15px rgba(56, 189, 248, 0.05);
+  transition: all 0.3s ease;
+}
+
+.navbar .container-fluid {
+  width: 100%;
+  padding: 0 32px;
+}
+
+.navbar .row {
+  min-height: 72px;
+}
+
+/* --------------------------------------------------------------------------
+   Logo (Navbar Brand)
+   -------------------------------------------------------------------------- */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  margin: 0;
+  padding: 8px 12px 8px 0;
+  color: #f8fafc !important;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  /* Sol Vurgu Barı (Gradient) */
+  &::before {
+    content: '';
+    width: 4px;
+    height: 22px;
+    margin-right: 12px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #38bdf8, #2563eb);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    transition: height 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &:hover {
+    transform: translateX(2px);
+
+    &::before {
+      height: 26px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Menü Elemanları (Nav Links) - Yenilenen Mavi/Lacivert Teması
+   -------------------------------------------------------------------------- */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px !important;
+  border-radius: 10px;
+  color: #bae6fd !important; /* Gri yerine Açık Buz Mavisi */
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    color: #ffffff !important;
+    background: rgba(56, 189, 248, 0.12); /* Canlı Transparan Mavi Hover */
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+    transform: translateY(-1px);
+  }
+  /* Aktif Sayfa Stili */
+  &.active {
+    color: #38bdf8 !important; /* Canlı Cyan Mavi */
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+    /* Alt Çizgi Vurgusu */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 4px;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    &:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hizalaması Kusursuzlaştırılmış Sepet Butonu (.nav-basket)
+   -------------------------------------------------------------------------- */
+.nav-basket {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  background: rgba(30, 41, 59, 0.7); /* Slate 800 - Mat Koyu Mavi Zemin */
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  color: #e0f2fe; /* Buz Mavisi Metin */
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+
+  i {
+    font-size: 1.15rem;
+    color: #38bdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .basket-text {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    transform: translateY(-1px);
+
+    i {
+      transform: scale(1.1);
+    }
+  }
+
+  &.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Arama Çubuğu (Search Form)
+   -------------------------------------------------------------------------- */
+.navbar-search {
+  width: 100%;
+  max-width: 280px;
+  margin-left: auto;
+
+  .input-group {
+    height: 42px;
+  }
+
+  .form-control {
+    height: 42px;
+    padding: 0 16px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    color: #f8fafc;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: #7dd3fc;
+      opacity: 0.6;
+    }
+
+    &:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    &:focus {
+      background: #0f172a;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+  }
+
+  .btn {
+    height: 42px;
+    padding: 0 18px;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 0 10px 10px 0;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dropdown Menü
+   -------------------------------------------------------------------------- */
+.dropdown-menu {
+  min-width: 200px;
+  margin-top: 12px !important;
+  padding: 8px;
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  .dropdown-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #bae6fd;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      transform: translateX(3px);
+    }
+
+    &:active {
+      background: rgba(37, 99, 235, 0.25);
+    }
+  }
+
+  .dropdown-divider {
+    margin: 6px 4px;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobil Menü Butonu (Toggler)
+   -------------------------------------------------------------------------- */
+.navbar-toggler {
+  width: 42px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.7);
+  transition: all 0.2s ease;
+
+  .navbar-toggler-icon {
+    filter: invert(1);
+  }
+
+  &:hover {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobil Uyumluluk (Responsive Styles)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .navbar {
+    min-height: 64px;
+
+    .container-fluid {
+      padding: 8px 20px;
+    }
+  }
+
+  .navbar-collapse {
+    margin-top: 12px;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+  }
+
+  .navbar-nav {
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    width: 100%;
+    padding-left: 16px !important;
+
+    &.active::after {
+      left: 0;
+      right: auto;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      height: auto;
+    }
+  }
+
+  .navbar-search {
+    max-width: none;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar .container-fluid {
+    padding: 8px 14px;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+
+    &::before {
+      height: 18px;
+      margin-right: 8px;
+    }
+  }
+}

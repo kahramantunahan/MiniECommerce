@@ -1,0 +1,74 @@
+<h2 mat-dialog-title>Sipariş Detayı</h2>
+
+<mat-dialog-content class="mat-typography">
+
+  <mat-toolbar>
+    <span>Sipariş No : {{singleOrder.orderCode}}</span>
+  </mat-toolbar>
+
+  <!-- Ürün Tablosu -->
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" class="order-detail-table">
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Ürün Adı</th>
+        <td mat-cell *matCellDef="let element" class="product-name">{{element.name}}</td>
+      </ng-container>
+
+      <!-- Price Column -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>Birim Fiyat</th>
+        <td mat-cell *matCellDef="let element">{{element.price | currency : '₺'}}</td>
+      </ng-container>
+
+      <!-- Quantity Column -->
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef>Adet</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="quantity-badge">{{element.quantity}}</span>
+        </td>
+      </ng-container>
+
+      <!-- Total Price Column -->
+      <ng-container matColumnDef="totalPrice">
+        <th mat-header-cell *matHeaderCellDef>Toplam</th>
+        <td mat-cell *matCellDef="let element" class="row-total-price">
+          {{(element.price * element.quantity) | currency : '₺'}}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row
+          (click)="clickedRows.add(row)"
+          [class.order-detail-row-is-clicked]="clickedRows.has(row)"
+          *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+
+  <!-- Özet & Adres Bilgileri Kartı -->
+  <div class="order-summary-card">
+    <div class="summary-row total-row">
+      <span class="summary-label">Toplam Tutar</span>
+      <span class="summary-value">{{totalPrice | currency : '₺'}}</span>
+    </div>
+
+    <div class="summary-divider"></div>
+
+    <div class="summary-row info-row">
+      <span class="info-label">Teslimat Adresi:</span>
+      <span class="info-text">{{singleOrder.address}}</span>
+    </div>
+
+    <div class="summary-row info-row" *ngIf="singleOrder.description">
+      <span class="info-label">Açıklama:</span>
+      <span class="info-text">{{singleOrder.description}}</span>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>İptal</button>
+  <!-- mat-dialog-close kaldırıldı, yalnızca click olayı bırakıldı -->
+  <button mat-flat-button color="primary" cdkFocusInitial (click)="completeOrder()" *ngIf="!singleOrder.completed">Siparişi Tamamla</button>
+</mat-dialog-actions>

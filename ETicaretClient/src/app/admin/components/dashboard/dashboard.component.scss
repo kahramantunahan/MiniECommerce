@@ -1,0 +1,571 @@
+.dashboard-wrapper {
+  padding: 24px;
+  background-color: #f4f7fa;
+  min-height: 100%;
+  color: #1e293b;
+}
+
+/* 1. ÜST KARŞILAMA ALANI */
+.dashboard-banner {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.banner-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.banner-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.banner-subtitle {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-dash-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-dash-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background-color: #f8fafc;
+  }
+}
+
+/* 2. KPI KARTLARI */
+.kpi-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.kpi-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.icon-revenue {
+    background-color: #eff6ff;
+    color: #2563eb;
+  }
+
+  &.icon-orders {
+    background-color: #eef2ff;
+    color: #4f46e5;
+  }
+
+  &.icon-customers {
+    background-color: #ecfdf5;
+    color: #059669;
+  }
+
+  &.icon-products {
+    background-color: #f1f5f9;
+    color: #162133;
+  }
+}
+
+.kpi-trend-badge {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.kpi-body {
+  .kpi-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .kpi-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+}
+
+/* ORTAK PANEL KART YAPISI */
+.panel-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 3px;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+/* 3. BAR GRAFİĞİ */
+.period-switch {
+  display: inline-flex;
+  background-color: #f1f5f9;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+
+  button {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background-color: #162133;
+      color: #ffffff;
+    }
+  }
+}
+
+.chart-area {
+  padding-top: 24px;
+}
+
+.chart-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  align-items: end;
+  height: 210px;
+  padding: 0 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  position: relative;
+
+  &:hover {
+    .bar-tooltip {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+
+    .bar-fill {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    }
+  }
+}
+
+.bar-tooltip {
+  position: absolute;
+  top: -12px;
+  background-color: #162133;
+  color: #ffffff;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+
+  strong {
+    display: block;
+    font-weight: 700;
+  }
+
+  span {
+    color: #93c5fd;
+    font-size: 0.68rem;
+  }
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 44px;
+  height: 155px;
+  background-color: #f1f5f9;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #3b82f6 0%, #1e3a8a 100%);
+  border-radius: 8px 8px 0 0;
+  transition: height 0.45s ease, background 0.2s ease;
+}
+
+.bar-label {
+  margin-top: 10px;
+  margin-bottom: -24px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* SİPARİŞ DAĞILIMI & SİSTEM DURUMU */
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.81rem;
+  margin-bottom: 6px;
+
+  span {
+    color: #475569;
+    font-weight: 500;
+  }
+
+  strong {
+    color: #0f172a;
+    font-weight: 700;
+  }
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background-color: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+
+  &.fill-blue {
+    background-color: #2563eb;
+  }
+
+  &.fill-navy {
+    background-color: #162133;
+  }
+
+  &.fill-slate {
+    background-color: #64748b;
+  }
+}
+
+.system-health-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px;
+
+  .health-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+  }
+
+  .health-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .health-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    color: #64748b;
+
+    .health-ok {
+      color: #059669;
+      font-weight: 700;
+    }
+  }
+}
+
+/* 4. SON SİPARİŞLER TABLOSU */
+.view-all-link {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead tr {
+    background-color: #162133;
+    color: #ffffff;
+
+    th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      text-align: left;
+
+      &:first-child {
+        border-radius: 8px 0 0 8px;
+      }
+
+      &:last-child {
+        border-radius: 0 8px 8px 0;
+      }
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #f8fafc;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 13px 14px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+  }
+
+  .order-code {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .customer-name {
+    font-weight: 600;
+  }
+
+  .order-date {
+    color: #64748b;
+    font-size: 0.82rem;
+  }
+
+  .order-total {
+    font-weight: 700;
+    color: #2563eb;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  &.status-done {
+    background-color: #dcfce7;
+    color: #15803d;
+  }
+
+  &.status-ship {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  &.status-prep {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+}
+
+/* HIZLI ERİŞİM MODÜLLERİ */
+.quick-links-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.quick-module-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+    transform: translateX(3px);
+
+    .qm-icon {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+  }
+
+  .qm-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #162133;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .qm-info {
+    strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    span {
+      display: block;
+      font-size: 0.77rem;
+      color: #64748b;
+    }
+  }
+}

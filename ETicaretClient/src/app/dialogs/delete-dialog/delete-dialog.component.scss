@@ -1,0 +1,119 @@
+// basketitem-remove-dialog.component.scss
+
+:host {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  // Material Dialog varsayılan stillerini sıfırlama
+  ::ng-deep .mat-mdc-dialog-surface {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+}
+
+.dialog-container {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0; // Slate 200
+  border-radius: 16px;
+  padding: 1.5rem;
+  // Derinlik katan yumuşak ve performanslı shadow
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+  // Başlık ve İkon Alanı
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+
+    .icon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fef2f2; // Red 50
+      color: #dc2626; // Red 600
+      border: 1px solid #fee2e2; // Red 100
+      flex-shrink: 0;
+    }
+
+    [mat-dialog-title] {
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #0f172a; // Slate 900
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+  }
+  // İçerik Metni
+  mat-dialog-content {
+    margin: 0 !important;
+    padding: 0 0 1.5rem 0 !important;
+    font-size: 0.9375rem;
+    color: #475569; // Slate 600
+    line-height: 1.6;
+    max-height: none;
+    overflow: visible;
+  }
+  // Buton Grubu
+  mat-dialog-actions {
+    margin: 0 !important;
+    padding: 1rem 0 0 0 !important;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    border-top: 1px solid #f1f5f9; // Slate 100
+
+    button {
+      height: 40px;
+      padding: 0 1.25rem !important;
+      border-radius: 8px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      // GPU hızlandırmalı performanslı geçiş
+      will-change: transform, background-color;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      // İptal / Vazgeç Butonu
+      &[mat-button] {
+        color: #475569; // Slate 600
+        background: #f8fafc; // Slate 50
+        border: 1px solid #e2e8f0; // Slate 200
+
+        &:hover {
+          background: #f1f5f9; // Slate 100
+          color: #0f172a; // Slate 900
+          border-color: #cbd5e1; // Slate 300
+        }
+
+        &:active {
+          background: #e2e8f0;
+        }
+      }
+      // Onay / Sil Butonu
+      &[mat-flat-button] {
+        background: #dc2626 !important; // Red 600
+        color: #ffffff !important;
+
+        &:hover {
+          background: #b91c1c !important; // Red 700
+          box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+          transform: translateY(-1px);
+        }
+
+        &:active {
+          transform: translateY(0);
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}

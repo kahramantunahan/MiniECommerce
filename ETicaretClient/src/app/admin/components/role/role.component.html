@@ -1,0 +1,8 @@
+<mat-drawer-container class="role-create-container">
+  <mat-drawer mode="side" opened position="end" class="form-drawer">
+    <app-create (createdRole)="createdRole($event)"></app-create>
+  </mat-drawer>
+  <mat-drawer-content class="table-content">
+    <app-list></app-list>
+  </mat-drawer-content>
+</mat-drawer-container>

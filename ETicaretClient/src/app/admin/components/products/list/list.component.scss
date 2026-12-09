@@ -1,0 +1,199 @@
+/* =========================================================
+   1. SAYFA YERLEŞİMİ
+   ========================================================= */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.premium-page-layout {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.table-section {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   2. TABLO KASASI VE SCROLL ALANI
+   ========================================================= */
+.mat-shadow-2 {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.table-scroll-container {
+  max-height: calc(100vh - 210px);
+  overflow: auto;
+  width: 100%;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* =========================================================
+   3. TABLO BAŞLIKLARI (HEADER)
+   ========================================================= */
+.mat-mdc-header-row {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+}
+
+.mat-mdc-header-cell {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #334155;
+  padding: 14px 14px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   4. TABLO SATIRLARI, HOVER EFEKTİ & KOLONLAR
+   ========================================================= */
+.mat-mdc-row {
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+}
+
+.mat-mdc-cell {
+  color: #334155;
+  font-size: 14px;
+  padding: 14px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.mat-mdc-row:hover {
+  background-color: #eff6ff;
+  border-left-color: #2563eb;
+}
+
+.mat-mdc-row:last-child .mat-mdc-cell {
+  border-bottom: none;
+}
+
+.mat-mdc-cell:first-child {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.mat-mdc-cell:nth-child(3) {
+  font-weight: 700;
+  color: #2563eb;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   5. STOK ROZETİ
+   ========================================================= */
+.badge-stock {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-block;
+  text-align: center;
+  min-width: 36px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   6. İKONLAR VE BUTONLAR
+   ========================================================= */
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.delete-icon,
+.update-icon,
+.photos-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.delete-icon:hover,
+.update-icon:hover,
+.photos-icon:hover {
+  transform: scale(1.2);
+}
+
+/* =========================================================
+   7. PAGINATOR
+   ========================================================= */
+mat-paginator {
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  font-weight: 500;
+}
+
+mat-paginator .mat-mdc-paginator-container {
+  min-height: 56px;
+  padding: 0 16px;
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+}

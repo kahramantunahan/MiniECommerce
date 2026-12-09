@@ -1,0 +1,220 @@
+/* =========================================================
+   GENEL TYPOGRAPHY & DIALOG İÇERİĞİ
+   ========================================================= */
+.mat-typography {
+  padding: 1.25rem 1.5rem !important;
+  color: #0f172a !important; // Slate 900
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Özel Şık Scrollbar */
+::ng-deep .mat-mdc-dialog-content {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-height: 70vh !important;
+  padding-bottom: 1.5rem !important;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1; // Slate 300
+    border-radius: 9999px;
+
+    &:hover {
+      background: #94a3b8; // Slate 400
+    }
+  }
+}
+
+/* =========================================================
+   KUSURSUZ GRID YAPISI
+   ========================================================= */
+.product-images-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  gap: 1.25rem !important;
+  width: 100% !important;
+  margin-top: 1.25rem !important;
+  align-items: stretch !important;
+}
+
+/* =========================================================
+   PREMIUM ÜRÜN KARTI (LIGHT MODE / SOFT-UI)
+   ========================================================= */
+.product-image-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0 !important; // Slate 200
+  background: #ffffff !important;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.02) !important;
+  overflow: hidden !important;
+  cursor: pointer;
+  will-change: transform, box-shadow, border-color;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+
+  &:hover {
+    transform: translateY(-4px) !important;
+    border-color: #cbd5e1 !important; // Slate 300
+    box-shadow: 0 12px 20px -8px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04) !important;
+
+    img {
+      transform: scale(1.06) !important;
+    }
+  }
+  /* Gereksiz Kart Alanlarını Gizleme */
+  mat-card-content {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   KAPAK FOTOĞRAFI ETİKETİ (BADGE / RADIO)
+   ========================================================= */
+.cover-radio-label {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 3 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important; // 12px
+  font-weight: 600 !important;
+  color: #0f172a !important; // Slate 900
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06) !important;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+
+  &:hover {
+    background: #ffffff !important;
+    color: #0284c7 !important; // Sky 600
+  }
+  // Radio seçili durumu için sınıf tanımlandığında
+  &.selected {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0284c7 !important;
+  }
+}
+
+/* =========================================================
+   ÜRÜN FOTOĞRAFI (ZOOM EFEKTLİ)
+   ========================================================= */
+.product-image-card img {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+  background: #f8fafc !important; // Slate 50
+  vertical-align: middle !important;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* =========================================================
+   SİLME BUTONU
+   ========================================================= */
+.product-image-card mat-card-actions {
+  display: flex !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  margin-top: auto !important;
+  z-index: 2 !important;
+  background: #ffffff !important;
+}
+
+.product-image-card .delete-button {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 0 0 16px 16px !important;
+  background: #fef2f2 !important; // Red 50
+  color: #dc2626 !important; // Red 600
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  border: none !important;
+  border-top: 1px solid #fee2e2 !important; // Red 100
+  cursor: pointer;
+  will-change: background-color, color;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease !important;
+
+  &:hover {
+    background: #dc2626 !important; // Red 600
+    color: #ffffff !important;
+    border-top-color: #dc2626 !important;
+  }
+
+  &:active {
+    background: #b91c1c !important; // Red 700
+    transform: scale(0.99);
+  }
+}
+
+/* =========================================================
+   DIALOG ALT BUTONLARI (İPTAL / KAYDET)
+   ========================================================= */
+::ng-deep .mat-mdc-dialog-actions {
+  padding: 1rem 1.5rem !important;
+  border-top: 1px solid #f1f5f9 !important; // Slate 100
+  background: #ffffff !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+
+  button[mat-dialog-close] {
+    height: 40px !important;
+    border-radius: 8px !important;
+    padding: 0 1.25rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: #475569 !important; // Slate 600
+    background: #f8fafc !important; // Slate 50
+    border: 1px solid #e2e8f0 !important; // Slate 200
+    will-change: background-color, color, border-color;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+
+    &:hover {
+      background: #f1f5f9 !important; // Slate 100
+      color: #0f172a !important; // Slate 900
+      border-color: #cbd5e1 !important; // Slate 300
+    }
+
+    &:active {
+      background: #e2e8f0 !important;
+    }
+  }
+}
+
+/* =========================================================
+   RESPONSIVE (MOBİL UYUM)
+   ========================================================= */
+@media (max-width: 600px) {
+  .product-images-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+    gap: 0.875rem !important;
+  }
+
+  .product-image-card img {
+    aspect-ratio: 1 / 1 !important; // Mobilde de oran stabilitesi korundu
+  }
+}

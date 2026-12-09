@@ -1,0 +1,32 @@
+/* --- Header Section --- */
+.dialog-header {
+  padding: 16px 20px 12px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+  .header-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .icon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    h2[mat-dialog-title] {
+      margin: 0;
+      padding: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+  }
+}

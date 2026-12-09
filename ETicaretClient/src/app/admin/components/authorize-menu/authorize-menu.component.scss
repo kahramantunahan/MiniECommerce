@@ -1,0 +1,105 @@
+.auth-tree {
+  display: block;
+  background: transparent;
+  /* Genel metin okunabilirliği ve harf aralığı düzenlemesi */
+  *, span, button {
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.2px;
+  }
+
+  .auth-tree-node {
+    min-height: 48px;
+    height: auto;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    transition: background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.025);
+    }
+  }
+  /* Ok İkonu Butonunun Metni Sıkıştırmasını Engelleme */
+  .tree-toggle-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    margin-right: 12px !important;
+    flex-shrink: 0 !important; /* Butonun küçülüp metni itmesini engeller */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #5f6368;
+
+    .toggle-icon {
+      font-family: 'Material Icons' !important; /* Font karışıklığını önler */
+      font-size: 24px !important;
+      width: 24px !important;
+      height: 24px !important;
+      line-height: 1 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  /* Düğüm Metinleri ve İçerik Düzeni */
+  .node-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-right: 12px;
+    gap: 16px; /* Metin ile buton arasına nefes payı */
+
+    .node-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5; /* Düşey sıkışıklığı çözer */
+      color: #3c4043;
+
+      .leaf-icon {
+        font-family: 'Material Icons' !important;
+        font-size: 20px !important;
+        width: 20px !important;
+        height: 20px !important;
+        line-height: 1 !important;
+        color: #80868b;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .parent-title {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #1a73e8;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  /* "Rol Ata" Buton Düzenlemesi */
+  .role-btn {
+    height: 34px !important;
+    line-height: 34px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding: 0 16px !important;
+    border-radius: 6px !important;
+    flex-shrink: 0 !important; /* Butonun metne kaymasını engeller */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    mat-icon {
+      font-family: 'Material Icons' !important;
+      font-size: 18px !important;
+      width: 18px !important;
+      height: 18px !important;
+      line-height: 1 !important;
+    }
+  }
+}

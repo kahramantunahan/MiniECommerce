@@ -1,0 +1,19 @@
+.admin-container {
+  width: 99%;
+  height: 100vh;
+  background: #f5f7fa;
+}
+
+mat-drawer {
+  width: 240px;
+}
+
+.admin-left {
+  width: 265px;
+  border-right: 1px solid #e2e8f0;
+  background-color: #ffffff;
+
+  ::ng-deep .mat-drawer-inner-container {
+    overflow-x: hidden !important;
+  }
+}

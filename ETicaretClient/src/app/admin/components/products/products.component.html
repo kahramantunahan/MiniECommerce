@@ -1,0 +1,25 @@
+<div class="page-wrapper">
+  <header class="page-header">
+    <div class="header-title">
+      <h2>Ürün Yönetimi</h2>
+      <span class="subtitle">Ürün listesini görüntüleyin, yeni ürün ekleyin veya QR kod okutun</span>
+    </div>
+
+    <div class="header-actions">
+      <button mat-raised-button color="primary" class="qr-btn" (click)="showProductQrCodeReading()">
+        <mat-icon>qr_code_scanner</mat-icon>
+        Product QrCode Reading
+      </button>
+    </div>
+  </header>
+
+  <mat-drawer-container class="product-create-container">
+    <mat-drawer mode="side" opened position="end" class="form-drawer">
+      <app-create (createdProduct)="createdProdcut($event)"></app-create>
+    </mat-drawer>
+
+    <mat-drawer-content class="table-content">
+      <app-list></app-list>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>

@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Product Images</h2>
+<mat-dialog-content class="mat-typography">
+  <app-file-upload [options]="options"></app-file-upload>
+  <div class="product-images-grid">
+    <mat-card class="product-image-card" appearance="outlined" *ngFor="let image of images">
+      <!-- Eklenen Radio Button -->
+      <label class="cover-radio-label">
+        <input type="radio"
+               name="coverImage"
+               (change)="showCase(image.id)">
+        <span>Kapak</span>
+      </label>
+      <img mat-card-image [src]="image.path" alt="Product Image">
+      <mat-card-content></mat-card-content>
+      <mat-card-actions>
+        <button matButton class="delete-button" (click)="deleteImage(image.id, $event)">Sil</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>İptal</button>
+</mat-dialog-actions>
